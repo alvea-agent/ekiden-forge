@@ -1,0 +1,16 @@
+name: ekiden-forge
+services:
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: ekiden
+      POSTGRES_PASSWORD: ekiden # このPCの中からしか繋がらない開発用
+      POSTGRES_DB: ekiden
+    ports: ["127.0.0.1:5440:5432"]
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ekiden"]
+      interval: 2s
+      retries: 20
+volumes:
+  db:

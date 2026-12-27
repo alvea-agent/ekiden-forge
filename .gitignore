@@ -1,0 +1,7 @@
+build/
+.gradle/
+.kotlin/
+.idea/
+# 取得した原本とDBのデータ。公開リポジトリには載せない
+data/
+.env
